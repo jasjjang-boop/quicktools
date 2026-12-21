@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickTools — Free Micro Web Tools for Creators &amp; Sellers</title>
+<meta name="description" content="Free, private browser tools for creators and sellers: MainShot main-image checker, SRT/VTT subtitle cleaner, and more on the way. No upload, no signup, $0.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://jasjjang-boop.github.io/quicktools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools">
+<meta property="og:title" content="QuickTools — Free Micro Web Tools for Creators &amp; Sellers">
+<meta property="og:description" content="Small, single-purpose browser tools that run 100% on your device. Check marketplace main images with MainShot, clean SRT/VTT subtitles, and more.">
+<meta property="og:url" content="https://jasjjang-boop.github.io/quicktools/">
+<meta property="og:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuickTools — free browser tools for creators and sellers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuickTools — Free Micro Web Tools for Creators &amp; Sellers">
+<meta name="twitter:description" content="Small, single-purpose browser tools that run 100% on your device: MainShot main-image checker, SRT/VTT subtitle cleaner, and more.">
+<meta name="twitter:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%232563eb'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%2310b981'/%3E%3Cpath d='M38 42l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('quicktools.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#f3f6fb; --bg2:#e9eef7; --card:#ffffff; --ink:#0f172a; --muted:#5b6779; --line:#dfe6f0;
+  --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#e8efff; --on-accent:#ffffff;
+  --pass:#0e9f6e; --pass-bg:#e3f6ee; --warn:#b45309; --warn-bg:#fdf1cf; --green:#10b981;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 12px 34px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#090e1a; --bg2:#0d1425; --card:#111a2e; --ink:#e9effc; --muted:#94a3b8; --line:#1f2c47;
+  --accent:#5b8cff; --accent-2:#7aa2ff; --accent-soft:#17264a; --on-accent:#08101f;
+  --pass:#34d399; --pass-bg:#0c2b22; --warn:#fbbf24; --warn-bg:#30240a; --green:#34d399;
+  --shadow:0 12px 34px rgba(0,0,0,.42), 0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 500px at 50% -180px, var(--accent-soft), transparent 70%), var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 48px}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;border-radius:9px;display:block}
+.brand .ver{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top-tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .05s}
+.chip:hover{border-color:var(--accent)}
+.chip:active{transform:scale(.97)}
+
+.hero{text-align:center;padding:34px 8px 26px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;letter-spacing:-.028em;margin:0 0 14px;font-weight:800}
+.hero p{max-width:720px;margin:0 auto 16px;color:var(--muted);font-size:16.5px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 3px color-mix(in srgb, var(--pass) 22%, transparent)}
+.hero-meta{margin-top:14px;font-size:13px;color:var(--muted)}
+
+.section{margin-top:34px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.section h2{font-size:22px;letter-spacing:-.02em;margin:0}
+.section-head p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* tool cards */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.tool-card{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.tool-top{display:flex;align-items:center;gap:12px}
+.tool-icon{width:50px;height:50px;border-radius:14px;flex:none;display:block}
+.tool-title-wrap{flex:1;min-width:0}
+.tool-card h3{margin:0;font-size:19px;letter-spacing:-.015em;line-height:1.25}
+.tool-sub{margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.pill.live{background:var(--pass-bg);color:var(--pass)}
+.pill.new{background:var(--accent-soft);color:var(--accent)}
+.pill.planned{background:var(--warn-bg);color:var(--warn)}
+.tool-desc{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:11px 18px;font-weight:700;font-size:14.5px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .05s, filter .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.tool-note{font-size:12px;color:var(--muted);margin:0}
+
+/* coming next */
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.next-card{background:var(--card);border:1px dashed color-mix(in srgb, var(--warn) 40%, var(--line));border-radius:var(--radius-sm);padding:16px;display:flex;flex-direction:column;gap:8px}
+.next-card .next-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.next-card h3{margin:0;font-size:15.5px}
+.next-card p{margin:0;color:var(--muted);font-size:13.5px}
+.next-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
+.why h3{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.why .ico{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.why .ico svg{width:17px;height:17px}
+.why p{margin:0;color:var(--muted);font-size:13.5px}
+.fine{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 16px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent);font-weight:700;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:600}
+
+@media (max-width:520px){
+  .wrap{padding:0 16px 40px}
+  .tool-card{padding:18px}
+  .btn{width:100%}
+}
+</style>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "QuickTools",
+    "alternateName": "QuickTools — Free Micro Web Tools",
+    "url": "https://jasjjang-boop.github.io/quicktools/",
+    "description": "Free, private browser tools for creators and sellers: MainShot main-image checker, SRT/VTT subtitle cleaner, and more on the way.",
+    "inLanguage": "en"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Free browser micro tools",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "WebApplication",
+          "name": "MainShot — Main Image Checker & Fixer",
+          "url": "https://jasjjang-boop.github.io/mainshot/",
+          "description": "Check a product photo against Amazon, Etsy and Shopify main-image rules in seconds, then fix it to pure white at 85% fill. 100% on-device.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any modern browser",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Subtitle Cleaner & Timestamp Remover",
+          "url": "https://jasjjang-boop.github.io/quicktools/tools/subtitle-cleaner/",
+          "description": "Paste or drop an SRT or VTT file to strip timestamps and styling, merge wrapped lines, convert SRT ↔ VTT ↔ TXT, and see word count and reading time.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any modern browser",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these tools really free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you upload my files?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser using plain JavaScript. Files and pasted text never leave your device." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the tools work offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Once a page has loaded, it keeps working without an internet connection. You can also save the page and reopen it locally." }
+      },
+      {
+        "@type": "Question",
+        "name": "How often are new tools added?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Whenever a tool is finished and tested — roughly one per week. The Coming next list is a plan, not a promise; items move to Available now only when they work." }
+      },
+      {
+        "@type": "Question",
+        "name": "Are QuickTools and MainShot affiliated with Amazon, Etsy or YouTube?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. All tools are independent and mention those platforms only to describe the published rules or formats they check or convert. Marketplace rules can change — the marketplace makes the final call." }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="QuickTools home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="14" y="14" width="15" height="15" rx="4" fill="#fff"/><rect x="35" y="14" width="15" height="15" rx="4" fill="#2563eb"/><rect x="14" y="35" width="15" height="15" rx="4" fill="#10b981"/><path d="M38 42l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>QuickTools</span><span class="ver">free micro tools</span>
+    </a>
+    <div class="top-tools">
+      <a class="chip" href="about.html">About</a>
+      <a class="chip" href="privacy.html">Privacy</a>
+      <button type="button" class="chip" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Free browser tools for creators &amp; sellers</h1>
+    <p>Small, single-purpose web tools that do one job well — check and fix marketplace images, clean subtitles, and more. Every tool runs on your device: no uploads, no accounts, no waiting.</p>
+    <span class="badge"><span class="dot"></span>Free · 100% in your browser · no signup</span>
+    <div class="hero-meta">2 tools available now · 3 planned · $0 to use</div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-head">
+      <h2>Available now</h2>
+      <p>Open a tool — nothing to install, nothing to sign up for.</p>
+    </div>
+    <div class="tools-grid">
+      <article class="tool-card">
+        <div class="tool-top">
+          <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="12" y="12" width="40" height="40" rx="9" fill="#fff"/><circle cx="32" cy="30" r="10" fill="#2563eb"/><circle cx="49" cy="49" r="11" fill="#10b981"/><path d="M44 49l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="tool-title-wrap">
+            <h3>MainShot</h3>
+            <p class="tool-sub">Main image checker &amp; fixer</p>
+          </div>
+          <span class="pill live">Live</span>
+        </div>
+        <p class="tool-desc">Check product photos against Amazon, Etsy and Shopify main-image rules — then fix them to pure white at 85% fill in one click. 100% on-device.</p>
+        <div class="tags">
+          <span class="tag">Amazon</span><span class="tag">Etsy</span><span class="tag">Shopify</span><span class="tag">Image checker</span>
+        </div>
+        <a class="btn primary" href="https://jasjjang-boop.github.io/mainshot/">Open MainShot →</a>
+        <p class="tool-note">Runs at jasjjang-boop.github.io/mainshot — no signup, no upload.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-top">
+          <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="11" y="15" width="42" height="34" rx="8" fill="#2563eb"/><path d="M19 38h9M32 38h6M41 38h4M19 45h14M37 45h8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M22 25l4 4M26 25l-4 4M32 25h10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="tool-title-wrap">
+            <h3>Subtitle Cleaner &amp; Timestamp Remover</h3>
+            <p class="tool-sub">SRT / VTT → clean text, SRT or VTT</p>
+          </div>
+          <span class="pill new">New</span>
+        </div>
+        <p class="tool-desc">Paste or drop an SRT or VTT file to strip timestamps and styling, merge wrapped lines, convert SRT ↔ VTT ↔ TXT, and see word count and reading time.</p>
+        <div class="tags">
+          <span class="tag">Video creators</span><span class="tag">SRT</span><span class="tag">VTT</span><span class="tag">Plain text</span>
+        </div>
+        <a class="btn primary" href="tools/subtitle-cleaner/index.html">Open Subtitle Cleaner →</a>
+        <p class="tool-note">Runs right here — no file leaves your browser.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="coming-next">
+    <div class="section-head">
+      <h2>Coming next</h2>
+      <p>Planned tools — built one at a time. Nothing here is live yet.</p>
+    </div>
+    <div class="next-grid">
+      <article class="next-card">
+        <div class="next-top">
+          <h3>Image Aspect Ratio Padder</h3>
+          <span class="pill planned">Planned</span>
+        </div>
+        <p>Pad a product photo to 1:1, 4:5 or 16:9 on a white or transparent background — for Etsy, Amazon and Instagram listings.</p>
+        <div class="tags"><span class="tag">Images</span><span class="tag">Etsy · Amazon</span></div>
+      </article>
+      <article class="next-card">
+        <div class="next-top">
+          <h3>CSV / TSV Quick Cleaner</h3>
+          <span class="pill planned">Planned</span>
+        </div>
+        <p>Trim stray spaces, drop empty rows and columns, remove duplicates and convert CSV ↔ TSV ↔ JSON — all in your browser.</p>
+        <div class="tags"><span class="tag">Data</span><span class="tag">Spreadsheets</span></div>
+      </article>
+      <article class="next-card">
+        <div class="next-top">
+          <h3>QR &amp; UTM Link Builder</h3>
+          <span class="pill planned">Planned</span>
+        </div>
+        <p>Build campaign links with UTM parameters and download a print-ready QR code — no redirects, no link shorteners, no tracking.</p>
+        <div class="tags"><span class="tag">Marketing</span><span class="tag">QR</span></div>
+      </article>
+    </div>
+    <p class="next-note">Order and scope may change. A tool moves to “Available now” only when it is built, tested and free to use.</p>
+  </section>
+
+  <section class="section" id="why">
+    <div class="section-head">
+      <h2>Why QuickTools</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Nothing is uploaded</h3>
+        <p>Every file and line of text is read and processed inside your browser tab with plain JavaScript. No server, no account, no queue.</p>
+      </div>
+      <div class="why">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 7.5c-1-1.5-2.8-2.2-5-2.2-2.7 0-4.5 1.3-4.5 3.4 0 2.2 1.8 3 4.8 3.6 3 .6 4.7 1.4 4.7 3.5 0 2-1.8 3.4-5 3.4-2.4 0-4.3-.8-5.5-2.4"/></svg></span>Free, no limits</h3>
+        <p>No sign-up wall, no watermarks and no daily quota. Open a tool, finish the job, close the tab.</p>
+      </div>
+      <div class="why">
+        <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Fast and lightweight</h3>
+        <p>Each tool is a single static page. No trackers, no external fonts and no heavy framework — pages load in a blink.</p>
+      </div>
+    </div>
+    <p class="fine">QuickTools may cover hosting costs with unobtrusive ads or optional support links in the future. The tools themselves stay free — see the <a href="privacy.html">Privacy page</a>.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Are these tools really free?</summary>
+        <p>Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free.</p>
+      </details>
+      <details>
+        <summary>Do you upload my files?</summary>
+        <p>No. Everything runs in your browser using plain JavaScript. Files and pasted text never leave your device.</p>
+      </details>
+      <details>
+        <summary>Do the tools work offline?</summary>
+        <p>Once a page has loaded, it keeps working without an internet connection. You can also save the page and reopen it locally.</p>
+      </details>
+      <details>
+        <summary>How often are new tools added?</summary>
+        <p>Whenever a tool is finished and tested — roughly one per week. The Coming next list is a plan, not a promise; items move to Available now only when they work.</p>
+      </details>
+      <details>
+        <summary>Are QuickTools and MainShot affiliated with Amazon, Etsy or YouTube?</summary>
+        <p>No. All tools are independent and mention those platforms only to describe the published rules or formats they check or convert. Marketplace rules can change — the marketplace makes the final call.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div>QuickTools — free, private, single-purpose browser tools. Every tool runs on your device.</div>
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </div>
+    <div>QuickTools is an independent project, not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube or any other platform. Last updated: December 21, 2026.</div>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var LS = 'quicktools.theme';
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    btn.textContent = th === 'dark' ? '☀' : '☾';
+  }
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem(LS); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') {
+      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    setTheme(saved);
+  })();
+  btn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem(LS, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

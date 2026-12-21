@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About QuickTools — Free, Private Browser Tools</title>
+<meta name="description" content="What QuickTools is, how the free browser tools are built (static HTML/JS, no server, no uploads), how they stay free, and how to get in touch.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://jasjjang-boop.github.io/quicktools/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools">
+<meta property="og:title" content="About QuickTools — Free, Private Browser Tools">
+<meta property="og:description" content="What QuickTools is, how the free browser tools are built, and how they stay free.">
+<meta property="og:url" content="https://jasjjang-boop.github.io/quicktools/about.html">
+<meta property="og:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About QuickTools — Free, Private Browser Tools">
+<meta name="twitter:description" content="What QuickTools is, how the free browser tools are built, and how they stay free.">
+<meta name="twitter:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%232563eb'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%2310b981'/%3E%3Cpath d='M38 42l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('quicktools.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#f3f6fb; --bg2:#e9eef7; --card:#ffffff; --ink:#0f172a; --muted:#5b6779; --line:#dfe6f0;
+  --accent:#2563eb; --accent-soft:#e8efff; --pass:#0e9f6e;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 12px 34px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+}
+html[data-theme="dark"]{
+  --bg:#090e1a; --bg2:#0d1425; --card:#111a2e; --ink:#e9effc; --muted:#94a3b8; --line:#1f2c47;
+  --accent:#5b8cff; --accent-soft:#17264a; --pass:#34d399;
+  --shadow:0 12px 34px rgba(0,0,0,.42), 0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 500px at 50% -180px, var(--accent-soft), transparent 70%), var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15.5px; line-height:1.65; -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px 48px}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;border-radius:9px;display:block}
+.brand .ver{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top-tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.chip:hover{border-color:var(--accent)}
+main{margin-top:22px}
+h1{font-size:clamp(28px,4.4vw,38px);letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 8px;letter-spacing:-.015em}
+.card p{margin:0 0 10px;color:var(--ink)}
+.card p:last-child{margin-bottom:0}
+.card .small{font-size:13px;color:var(--muted)}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin-bottom:6px}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:600}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About QuickTools — Free, Private Browser Tools",
+  "url": "https://jasjjang-boop.github.io/quicktools/about.html",
+  "description": "What QuickTools is, how the free browser tools are built (static HTML/JS, no server, no uploads), and how they stay free.",
+  "isPartOf": { "@type": "WebSite", "name": "QuickTools", "url": "https://jasjjang-boop.github.io/quicktools/" },
+  "dateModified": "2026-12-21",
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="QuickTools home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="14" y="14" width="15" height="15" rx="4" fill="#fff"/><rect x="35" y="14" width="15" height="15" rx="4" fill="#2563eb"/><rect x="14" y="35" width="15" height="15" rx="4" fill="#10b981"/><path d="M38 42l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>QuickTools</span><span class="ver">free micro tools</span>
+    </a>
+    <div class="top-tools">
+      <a class="chip" href="index.html">All tools</a>
+      <a class="chip" href="privacy.html">Privacy</a>
+      <button type="button" class="chip" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>About QuickTools</h1>
+    <p class="lead">QuickTools is a small, growing collection of free browser tools that each do one job well — for creators, small shops and sellers who would rather finish the task than learn a new app.</p>
+
+    <section class="card">
+      <h2>What you will find here</h2>
+      <p>Every tool is a single-purpose web page that runs entirely inside your browser:</p>
+      <ul>
+        <li><strong>MainShot</strong> — check a product photo against Amazon, Etsy and Shopify main-image rules and fix it to pure white at 85% fill. <a href="https://jasjjang-boop.github.io/mainshot/">Open MainShot</a> (hosted at its own address).</li>
+        <li><strong>Subtitle Cleaner &amp; Timestamp Remover</strong> — strip timestamps and styling from SRT/VTT subtitles, convert SRT ↔ VTT ↔ TXT, and check word count and reading time. <a href="tools/subtitle-cleaner/index.html">Open Subtitle Cleaner</a>.</li>
+        <li><strong>Planned</strong> — an image aspect-ratio padder, a CSV/TSV cleaner and a QR/UTM link builder. See the <a href="index.html#coming-next">roadmap on the home page</a>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How the tools are built</h2>
+      <p>Each tool is plain static HTML, CSS and JavaScript — no backend, no database, no API keys and no third-party scripts. That means the pages load fast, cost nothing to host, and can be saved and used offline once loaded.</p>
+      <p>Because everything is computed in your browser tab, your files and the text you paste never leave your device. There is no account system and nothing to log in to.</p>
+    </section>
+
+    <section class="card">
+      <h2>How QuickTools stays free</h2>
+      <p>Hosting is free (static pages on GitHub Pages) and the tools have no running server costs, so every tool is free to use with no watermarks and no daily limits. If traffic grows, hosting may be supported by unobtrusive advertising or optional support links. The tools themselves stay free.</p>
+    </section>
+
+    <section class="card">
+      <h2>Independence &amp; accuracy</h2>
+      <p>QuickTools is an independent project. It is not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube, Netflix or any other platform. Platform names are used only to describe the published rules or file formats a tool checks or converts. Rules change — the platform always makes the final call.</p>
+    </section>
+
+    <section class="card">
+      <h2>Get in touch</h2>
+      <p>Questions, bug reports or ideas for the next tool: <strong><a href="mailto:jasjjang@gmail.com">jasjjang@gmail.com</a></strong></p>
+      <p class="small">Last updated: December 21, 2026</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="index.html">All tools</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </div>
+    <div>QuickTools — free, private, single-purpose browser tools.</div>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  var LS = 'quicktools.theme';
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    btn.textContent = th === 'dark' ? '☀' : '☾';
+  }
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem(LS); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') {
+      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    setTheme(saved);
+  })();
+  btn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem(LS, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Subtitle Cleaner — SRT/VTT to Text &amp; Converter | QuickTools</title>
+<meta name="description" content="Paste or drop an SRT or VTT file to strip timestamps and styling, merge wrapped lines, convert SRT ↔ VTT ↔ TXT and see word count &amp; reading time. Free, no upload.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://jasjjang-boop.github.io/quicktools/tools/subtitle-cleaner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools">
+<meta property="og:title" content="Free Subtitle Cleaner — Remove Timestamps, Convert SRT/VTT/TXT">
+<meta property="og:description" content="Clean SRT &amp; VTT subtitles in one click: strip timestamps and tags, merge lines, convert between SRT, VTT and plain text. 100% in your browser — no upload.">
+<meta property="og:url" content="https://jasjjang-boop.github.io/quicktools/tools/subtitle-cleaner/">
+<meta property="og:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-subtitle-cleaner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuickTools Subtitle Cleaner — SRT and VTT to clean text">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Subtitle Cleaner — Remove Timestamps, Convert SRT/VTT/TXT">
+<meta name="twitter:description" content="Clean SRT &amp; VTT subtitles in one click — strip timestamps and tags, merge lines, convert SRT ↔ VTT ↔ TXT. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-subtitle-cleaner.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%232563eb'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%2310b981'/%3E%3Cpath d='M38 42l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('quicktools.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#f3f6fb; --bg2:#e9eef7; --card:#ffffff; --ink:#0f172a; --muted:#5b6779; --line:#dfe6f0;
+  --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#e8efff; --on-accent:#ffffff;
+  --pass:#0e9f6e; --pass-bg:#e3f6ee; --warn:#b45309; --warn-bg:#fdf1cf; --fail:#dc2626; --fail-bg:#fee2e2;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 12px 34px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#090e1a; --bg2:#0d1425; --card:#111a2e; --ink:#e9effc; --muted:#94a3b8; --line:#1f2c47;
+  --accent:#5b8cff; --accent-2:#7aa2ff; --accent-soft:#17264a; --on-accent:#08101f;
+  --pass:#34d399; --pass-bg:#0c2b22; --warn:#fbbf24; --warn-bg:#30240a; --fail:#f87171; --fail-bg:#381416;
+  --shadow:0 12px 34px rgba(0,0,0,.42), 0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 500px at 50% -180px, var(--accent-soft), transparent 70%), var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 48px}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+h1,h2,h3{letter-spacing:-.015em}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;border-radius:9px;display:block}
+.brand .ver{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top-tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .05s}
+.chip:hover{border-color:var(--accent)}
+.chip:active{transform:scale(.97)}
+
+/* hero */
+.hero{text-align:center;padding:24px 8px 20px}
+.hero h1{font-size:clamp(27px,4.2vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+.hero p{max-width:740px;margin:0 auto 14px;color:var(--muted);font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 3px color-mix(in srgb, var(--pass) 22%, transparent)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0;font-size:17px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-head .hint{margin-top:2px}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
+.pill.muted{background:var(--bg2);color:var(--muted);border-color:var(--line)}
+.pill.ok{background:var(--pass-bg);color:var(--pass)}
+
+/* layout */
+.app{display:grid;grid-template-columns:1fr;gap:18px;grid-template-areas:"input" "options" "stats" "output"}
+.input-card{grid-area:input;min-width:0}
+.options-card{grid-area:options;min-width:0}
+.stats{grid-area:stats}
+.output-card{grid-area:output;min-width:0}
+@media (min-width:960px){
+  .app{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"input options" "stats stats" "output output"}
+}
+
+/* drop zone */
+.drop{
+  border:2px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius:var(--radius-sm);background:linear-gradient(180deg, var(--bg2), var(--card));
+  padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;
+  transition:border-color .15s, background .15s;margin-bottom:12px;
+}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop .up{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.drop .up svg{width:20px;height:20px}
+.drop-title{font-weight:700;font-size:15px}
+.drop-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .05s, filter .15s, border-color .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent)}
+.btn.small{padding:7px 13px;font-size:13px;border-radius:9px}
+
+/* textareas */
+.code-area{
+  width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--bg2);color:var(--ink);padding:12px 14px;font-family:var(--mono);font-size:13px;line-height:1.55;
+  display:block;outline:none;transition:border-color .15s, box-shadow .15s;
+}
+.code-area:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)}
+.code-area::placeholder{color:var(--muted);opacity:.75}
+.code-area.out{min-height:230px;background:var(--card)}
+html[data-theme="dark"] .code-area{background:#0b1324}
+html[data-theme="dark"] .code-area.out{background:#0b1324}
+.area-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* options */
+.field-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+html[data-theme="dark"] .seg button.on{background:var(--accent);color:var(--on-accent)}
+#formatHint{margin:10px 0 14px;min-height:2.6em}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.opt-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);cursor:pointer;transition:border-color .15s}
+html[data-theme="dark"] .opt-row{background:#0b1324}
+.opt-row:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--line))}
+.opt-row input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--accent);flex:none;cursor:pointer}
+.opt-row .opt-title{font-weight:700;font-size:14px;display:block}
+.opt-row .hint{display:block;font-size:12.5px;margin-top:1px}
+.opt-row.off{opacity:.55;cursor:not-allowed}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px}
+.stat-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat-val{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+
+/* notice + output actions */
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:10px}
+.out-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* info sections */
+.info{margin-top:34px}
+.info h2{font-size:22px;margin:0 0 12px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
+.feature h3{margin:0 0 6px;font-size:15.5px}
+.feature p{margin:0;color:var(--muted);font-size:13.5px}
+.feature code,.faq details p code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 16px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent);font-weight:700;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:600}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Subtitle Cleaner & Timestamp Remover",
+    "url": "https://jasjjang-boop.github.io/quicktools/tools/subtitle-cleaner/",
+    "description": "Free in-browser tool that removes timestamps and styling from SRT and VTT subtitles, merges wrapped lines, converts SRT ↔ VTT ↔ TXT, and counts words and reading time.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any modern browser (Windows, macOS, Linux, Android, iOS)",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Remove SRT/VTT timestamps and cue numbers to get plain text",
+      "Strip HTML and caption styling tags (<i>, <b>, <font>, <v Name>, <c.yellow>, {\\an8})",
+      "Convert SRT to VTT, VTT to SRT, and subtitles to TXT",
+      "Merge wrapped subtitle lines into readable paragraphs",
+      "Word count and reading time estimate"
+    ],
+    "isPartOf": { "@type": "WebSite", "name": "QuickTools", "url": "https://jasjjang-boop.github.io/quicktools/" },
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "QuickTools", "item": "https://jasjjang-boop.github.io/quicktools/" },
+      { "@type": "ListItem", "position": 2, "name": "Subtitle Cleaner & Timestamp Remover", "item": "https://jasjjang-boop.github.io/quicktools/tools/subtitle-cleaner/" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I remove timestamps from an SRT file?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Paste the SRT text or drop the .srt file above and keep Output format on Plain text (.txt). Timestamps and cue numbers are removed automatically; then copy the clean text or download it as a .txt file." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert SRT to VTT or VTT to SRT with this tool?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose SRT or VTT under Output format. Timestamps are rewritten with the right decimal separator and WEBVTT header, cues are renumbered sequentially, and styling tags are stripped while Strip formatting tags is on." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my subtitle file uploaded anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion runs as JavaScript inside this browser tab. Your file never leaves your device, nothing is stored on a server and no account is needed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the tool remove sound descriptions like [Music]?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only if you tick Remove sound cues. That option deletes bracketed or parenthesised sound labels such as [Music], (applause) and ♪ … ♪. It is off by default so nothing is removed unless you ask." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Merge wrapped lines do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Subtitles break text into short lines for the screen. With Merge wrapped lines on, those screen line breaks are removed and sentences are joined into paragraphs, which is what you want for scripts, articles or translation. Turn it off for one line per subtitle cue." }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../index.html" aria-label="QuickTools home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="14" y="14" width="15" height="15" rx="4" fill="#fff"/><rect x="35" y="14" width="15" height="15" rx="4" fill="#2563eb"/><rect x="14" y="35" width="15" height="15" rx="4" fill="#10b981"/><path d="M38 42l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Subtitle Cleaner</span><span class="ver">v1.0 · free</span>
+    </a>
+    <div class="top-tools">
+      <a class="chip" href="../../index.html">← All tools</a>
+      <button type="button" class="chip" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Clean SRT &amp; VTT subtitles in one click</h1>
+    <p>Paste or drop a subtitle file to strip timestamps and styling, merge wrapped lines, convert SRT ↔ VTT ↔ TXT, and check word count and reading time. Nothing leaves your browser.</p>
+    <span class="badge"><span class="dot"></span>100% on-device · no upload · no account</span>
+  </section>
+
+  <main class="app">
+    <section class="card input-card">
+      <div class="card-head">
+        <div>
+          <h2>1 · Add subtitles</h2>
+          <p class="hint">Drop a file, choose one, or paste subtitle text below.</p>
+        </div>
+        <span class="pill muted" id="detectedPill" hidden>SRT</span>
+      </div>
+      <div class="drop" id="drop">
+        <div class="up" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+        <div class="drop-title">Drop an .srt or .vtt file here</div>
+        <div class="hint">or click to choose · or paste below with Ctrl+V · .srt, .vtt, .txt up to 5 MB</div>
+        <div class="drop-actions">
+          <button type="button" class="btn primary small" id="chooseBtn">Choose file</button>
+          <button type="button" class="btn ghost small" id="sampleBtn">Try a sample</button>
+          <button type="button" class="btn ghost small" id="clearBtn">Clear</button>
+        </div>
+        <input type="file" id="fileInput" accept=".srt,.vtt,.txt,text/plain,text/vtt,application/x-subrip" hidden>
+      </div>
+      <label class="sr-only" for="inputText">Subtitle text</label>
+      <textarea id="inputText" class="code-area" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste subtitles here…&#10;&#10;1&#10;00:00:01,000 --> 00:00:04,000&#10;Hello &lt;i&gt;world&lt;/i&gt;&#10;second line&#10;&#10;2&#10;00:00:05,000 --> 00:00:08,000&#10;Second cue"></textarea>
+      <div class="area-foot">
+        <span class="hint" id="inputMeta">0 characters</span>
+        <span class="hint" id="fileMeta"></span>
+      </div>
+    </section>
+
+    <section class="card options-card">
+      <div class="card-head">
+        <div>
+          <h2>2 · Choose output</h2>
+          <p class="hint">Switch format or options — the result updates instantly.</p>
+        </div>
+      </div>
+      <div class="field-label" id="fmtLabel">Output format</div>
+      <div class="seg" id="formatSeg" role="tablist" aria-labelledby="fmtLabel">
+        <button type="button" data-fmt="txt" class="on" role="tab" aria-selected="true">Plain text .txt</button>
+        <button type="button" data-fmt="srt" role="tab" aria-selected="false">SRT .srt</button>
+        <button type="button" data-fmt="vtt" role="tab" aria-selected="false">VTT .vtt</button>
+      </div>
+      <p class="hint" id="formatHint"></p>
+      <ul class="opts">
+        <li class="opt-row" id="rowTags">
+          <input type="checkbox" id="optTags" checked>
+          <label for="optTags"><span class="opt-title">Strip formatting tags</span><span class="hint">&lt;i&gt;, &lt;b&gt;, &lt;font&gt;, &lt;v Name&gt;, &lt;c.yellow&gt;, {\an8}</span></label>
+        </li>
+        <li class="opt-row" id="rowSound">
+          <input type="checkbox" id="optSound">
+          <label for="optSound"><span class="opt-title">Remove sound cues</span><span class="hint">[Music], (applause), [laughs], ♪ … ♪</span></label>
+        </li>
+        <li class="opt-row" id="rowMerge">
+          <input type="checkbox" id="optMerge" checked>
+          <label for="optMerge"><span class="opt-title">Merge wrapped lines</span><span class="hint">Plain text only — flows cues into readable paragraphs</span></label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="stats" aria-live="polite" aria-label="Output statistics">
+      <div class="stat"><div class="stat-label">Words</div><div class="stat-val" id="statWords">0</div><div class="stat-sub" id="statWordsSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Reading time</div><div class="stat-val" id="statRead">—</div><div class="stat-sub">at 200 wpm</div></div>
+      <div class="stat"><div class="stat-label">Characters</div><div class="stat-val" id="statChars">0</div><div class="stat-sub" id="statCharsSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Subtitle cues</div><div class="stat-val" id="statCues">—</div><div class="stat-sub" id="statCuesSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Timeline</div><div class="stat-val" id="statDur">—</div><div class="stat-sub">first in → last out</div></div>
+    </section>
+
+    <section class="card output-card">
+      <div class="card-head">
+        <div>
+          <h2>3 · Copy or download</h2>
+          <p class="hint" id="outputHint">Cleaned output appears here as you type or load a file.</p>
+        </div>
+        <span class="pill" id="outFmtPill">Plain text</span>
+      </div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <label class="sr-only" for="outputText">Cleaned output</label>
+      <textarea id="outputText" class="code-area out" rows="12" readonly spellcheck="false" placeholder="Cleaned text will appear here…"></textarea>
+      <div class="out-actions">
+        <button type="button" class="btn primary" id="copyBtn" disabled>Copy text</button>
+        <button type="button" class="btn ghost" id="downloadBtn" disabled>Download .txt</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="info">
+    <h2>What this subtitle cleaner does</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Timestamps gone</h3>
+        <p>Removes cue numbers, start/end timestamps and the WEBVTT header so you get clean, readable text.</p>
+      </div>
+      <div class="feature">
+        <h3>Styling &amp; noise cleaned</h3>
+        <p>Strips <code>&lt;i&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;font&gt;</code>, <code>&lt;v Name&gt;</code>, <code>&lt;c.yellow&gt;</code> and <code>{\an8}</code> tags and decodes entities like <code>&amp;amp;</code>. Optional sound-cue removal.</p>
+      </div>
+      <div class="feature">
+        <h3>SRT ↔ VTT ↔ TXT</h3>
+        <p>Convert between the three formats with normalized timestamps, sequential cue numbers and a proper WEBVTT header.</p>
+      </div>
+      <div class="feature">
+        <h3>Counts &amp; reading time</h3>
+        <p>See word count, characters, subtitle duration and an estimated reading time at 200 words per minute (Latin words and CJK characters).</p>
+      </div>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details open>
+        <summary>How do I remove timestamps from an SRT file?</summary>
+        <p>Paste the SRT text (or drop the .srt file) above and keep <strong>Output format</strong> on Plain text (.txt). Timestamps and cue numbers are removed automatically; then copy the clean text or download it as a .txt file.</p>
+      </details>
+      <details>
+        <summary>Can I convert SRT to VTT (or VTT to SRT) with this tool?</summary>
+        <p>Yes. Choose SRT or VTT under <strong>Output format</strong>. Timestamps are rewritten with the right decimal separator and WEBVTT header, cues are renumbered sequentially, and styling tags are stripped while <em>Strip formatting tags</em> is on.</p>
+      </details>
+      <details>
+        <summary>Is my subtitle file uploaded anywhere?</summary>
+        <p>No. The whole conversion runs as JavaScript inside this browser tab. Your file never leaves your device, nothing is stored on a server and no account is needed.</p>
+      </details>
+      <details>
+        <summary>Does the tool remove sound descriptions like [Music]?</summary>
+        <p>Only if you tick <strong>Remove sound cues</strong>. That option deletes bracketed or parenthesised sound labels such as <code>[Music]</code>, <code>(applause)</code> and <code>♪ … ♪</code>. It is off by default so nothing is removed unless you ask.</p>
+      </details>
+      <details>
+        <summary>What does Merge wrapped lines do?</summary>
+        <p>Subtitles break text into short lines for the screen. With <strong>Merge wrapped lines</strong> on, those screen line breaks are removed and sentences are joined into paragraphs, which is what you want for scripts, articles or translation. Turn it off for one line per subtitle cue.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div>Subtitle Cleaner v1.0 — part of <a href="../../index.html">QuickTools</a>. Your file is processed in this browser tab. Nothing is uploaded, stored or tracked.</div>
+    <div class="foot-links">
+      <a href="../../index.html">All tools</a>
+      <a href="../../about.html">About</a>
+      <a href="../../privacy.html">Privacy</a>
+    </div>
+    <div>Independent tool — not affiliated with, endorsed by or sponsored by YouTube, Netflix, Amazon or any other platform.</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Core = window.SubtitleCleanerCore;
+  if (!Core) { return; }
+  function $(id) { return document.getElementById(id); }
+
+  var MAX_FILE_BYTES = 5 * 1024 * 1024;
+  var LS_THEME = 'quicktools.theme';
+
+  var FORMAT_HINTS = {
+    txt: 'Plain text: timestamps, cue numbers and styling are removed — ideal for scripts, blogs, notes and translation.',
+    srt: 'Clean SRT: sequential cue numbers, normalized HH:MM:SS,mmm timestamps and stripped tags — opens in any video player or editor.',
+    vtt: 'Clean WebVTT: starts with WEBVTT, uses dot-decimal timestamps — ready for HTML5 video players and caption editors.'
+  };
+
+  var SAMPLE_SRT = `1
+00:00:00,500 --> 00:00:03,200
+[soft music] Welcome back to the channel!
+Today we're building a <i>simple</i>
+
+2
+00:00:03,200 --> 00:00:05,800
+budget planner in five easy steps.
+
+3
+00:00:06,400 --> 00:00:09,100
+<font color="#FFE066">Step one:</font> open a new spreadsheet
+and add three columns.
+
+4
+00:00:09,600 --> 00:00:12,000
+Date, category and amount.
+
+5
+00:00:12,500 --> 00:00:15,400
+[Music] Step two: list your fixed bills
+for the month.
+
+6
+00:00:16,200 --> 00:00:18,500
+Rent, phone, internet,
+and subscriptions.
+
+7
+00:00:19,000 --> 00:00:22,300
+Step three: add your income
+at the top of the sheet.
+
+8
+00:00:23,000 --> 00:00:25,600
+Now the formula does the math for you.
+
+9
+00:00:26,100 --> 00:00:29,000
+(inaudible) ... and that's it!
+
+10
+00:00:29,500 --> 00:00:32,000
+Thanks for watching — see you next week.
+`;
+
+  var state = {
+    outputFormat: 'txt',
+    fileName: '',
+    lastResult: null,
+    lastMeta: Core.outputMeta('txt')
+  };
+
+  var els = {
+    input: $('inputText'), output: $('outputText'),
+    drop: $('drop'), fileInput: $('fileInput'),
+    chooseBtn: $('chooseBtn'), sampleBtn: $('sampleBtn'), clearBtn: $('clearBtn'),
+    detectedPill: $('detectedPill'), inputMeta: $('inputMeta'), fileMeta: $('fileMeta'),
+    formatSeg: $('formatSeg'), formatHint: $('formatHint'),
+    optTags: $('optTags'), optSound: $('optSound'), optMerge: $('optMerge'),
+    rowMerge: $('rowMerge'),
+    statWords: $('statWords'), statWordsSub: $('statWordsSub'), statRead: $('statRead'),
+    statChars: $('statChars'), statCharsSub: $('statCharsSub'),
+    statCues: $('statCues'), statCuesSub: $('statCuesSub'), statDur: $('statDur'),
+    outFmtPill: $('outFmtPill'), notice: $('notice'),
+    copyBtn: $('copyBtn'), downloadBtn: $('downloadBtn'),
+    toast: $('toast'), themeBtn: $('themeBtn')
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2200);
+  }
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+  function currentOptions() {
+    return {
+      outputFormat: state.outputFormat,
+      stripTags: els.optTags.checked,
+      removeSoundCues: els.optSound.checked,
+      mergeLines: els.optMerge.checked
+    };
+  }
+
+  function render() {
+    var input = els.input.value;
+    var res = Core.convert(input, currentOptions());
+    state.lastResult = res;
+    var meta = Core.outputMeta(res.outputFormat);
+    state.lastMeta = meta;
+
+    // input meta + detected format pill
+    var lines = input ? input.split(/\n/).length : 0;
+    els.inputMeta.textContent = input ? (fmtNum(input.length) + ' characters · ' + fmtNum(lines) + ' line' + (lines === 1 ? '' : 's')) : '0 characters';
+    if (input.trim()) {
+      els.detectedPill.hidden = false;
+      els.detectedPill.textContent = res.format === 'srt' ? 'SRT detected' : res.format === 'vtt' ? 'VTT detected' : 'Plain text';
+      els.detectedPill.className = 'pill' + (res.format === 'text' ? ' muted' : ' ok');
+    } else {
+      els.detectedPill.hidden = true;
+    }
+
+    // output
+    els.output.value = res.output;
+    els.outFmtPill.textContent = meta.label;
+    els.copyBtn.disabled = !res.output;
+    els.downloadBtn.disabled = !res.output;
+    els.downloadBtn.textContent = 'Download ' + meta.ext;
+
+    if (res.warnings.length) {
+      els.notice.hidden = false;
+      els.notice.textContent = res.warnings.join(' ');
+    } else {
+      els.notice.hidden = true;
+      els.notice.textContent = '';
+    }
+
+    // stats
+    var st = res.stats;
+    els.statWords.textContent = fmtNum(st.words);
+    els.statWordsSub.textContent = '\u00a0';
+    els.statRead.textContent = st.words ? Core.formatReading(st.readingSeconds) : '—';
+    els.statChars.textContent = fmtNum(st.characters);
+    els.statCharsSub.textContent = st.characters ? (fmtNum(st.charactersNoSpaces) + ' without spaces') : '\u00a0';
+    els.statCues.textContent = st.cues ? fmtNum(st.cues) : '—';
+    els.statCuesSub.textContent = st.cues ? (st.exportedCues === st.cues ? 'all kept' : fmtNum(st.exportedCues) + ' kept · ' + fmtNum(st.removedCues) + ' removed') : '\u00a0';
+    els.statDur.textContent = st.durationMs > 0 ? Core.formatClock(st.durationMs) : '—';
+
+    // merge option only affects plain-text output
+    var mergeOff = res.outputFormat !== 'txt';
+    els.optMerge.disabled = mergeOff;
+    els.rowMerge.classList.toggle('off', mergeOff);
+  }
+
+  var renderTimer = null;
+  function scheduleRender() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(function () { renderTimer = null; render(); }, 120);
+  }
+  function renderNow() {
+    if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+    render();
+  }
+
+  /* ------------- format picker ------------- */
+  function setFormat(fmt) {
+    state.outputFormat = fmt;
+    Array.prototype.forEach.call(els.formatSeg.querySelectorAll('button'), function (b) {
+      var on = b.getAttribute('data-fmt') === fmt;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    els.formatHint.textContent = FORMAT_HINTS[fmt] || '';
+    renderNow();
+  }
+  els.formatSeg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-fmt]') : null;
+    if (b) setFormat(b.getAttribute('data-fmt'));
+  });
+
+  /* ------------- options ------------- */
+  [els.optTags, els.optSound, els.optMerge].forEach(function (cb) {
+    cb.addEventListener('change', renderNow);
+  });
+
+  /* ------------- textarea ------------- */
+  els.input.addEventListener('input', scheduleRender);
+
+  /* ------------- file loading ------------- */
+  function loadFile(file) {
+    if (!file) return;
+    if (file.size > MAX_FILE_BYTES) {
+      toast('That file is larger than 5 MB — try a smaller file or paste part of it');
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      els.input.value = String(reader.result || '');
+      state.fileName = file.name || '';
+      els.fileMeta.textContent = (file.name || 'file') + ' · ' + formatBytes(file.size);
+      renderNow();
+      toast('Loaded ' + (file.name || 'file'));
+    };
+    reader.onerror = function () { toast('Could not read that file'); };
+    reader.readAsText(file);
+  }
+
+  els.chooseBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    els.fileInput.click();
+  });
+  els.drop.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('button')) return;
+    els.fileInput.click();
+  });
+  els.fileInput.addEventListener('change', function () {
+    if (els.fileInput.files && els.fileInput.files[0]) loadFile(els.fileInput.files[0]);
+    els.fileInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    els.drop.addEventListener(ev, function (e) {
+      e.preventDefault(); e.stopPropagation();
+      els.drop.classList.add('drag');
+    });
+  });
+  ['dragleave', 'dragend'].forEach(function (ev) {
+    els.drop.addEventListener(ev, function (e) {
+      e.preventDefault(); e.stopPropagation();
+      els.drop.classList.remove('drag');
+    });
+  });
+  els.drop.addEventListener('drop', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    els.drop.classList.remove('drag');
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+  });
+  // dropping a file anywhere on the page loads it (and never navigates away from the tool)
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) {
+    e.preventDefault();
+    if (e.target === els.drop || (els.drop.contains && els.drop.contains(e.target))) return;
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+  });
+
+  /* ------------- sample & clear ------------- */
+  els.sampleBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    els.input.value = SAMPLE_SRT;
+    state.fileName = 'demo-video.srt';
+    els.fileMeta.textContent = 'Sample · tutorial subtitles (SRT)';
+    renderNow();
+    toast('Sample subtitles loaded');
+  });
+  els.clearBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    els.input.value = '';
+    els.fileMeta.textContent = '';
+    state.fileName = '';
+    renderNow();
+    els.input.focus();
+  });
+
+  /* ------------- copy & download ------------- */
+  els.copyBtn.addEventListener('click', function () {
+    var text = els.output.value;
+    if (!text) return;
+    function fallback() {
+      try {
+        els.output.focus();
+        els.output.select();
+        els.output.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        return ok;
+      } catch (err) { return false; }
+    }
+    function done() { toast('Copied cleaned text to clipboard'); }
+    function failed() {
+      if (fallback()) done();
+      else toast('Copy blocked — the text is selected, press Ctrl+C');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, failed);
+    } else {
+      failed();
+    }
+  });
+
+  function downloadName(meta) {
+    var base = (state.fileName || 'subtitles').replace(/\.[^.\/\\]+$/, '');
+    base = base.replace(/[\\\/:*?"<>|]+/g, '-').trim() || 'subtitles';
+    return base + '-clean' + meta.ext;
+  }
+
+  els.downloadBtn.addEventListener('click', function () {
+    var res = state.lastResult;
+    if (!res || !res.output) return;
+    var meta = state.lastMeta;
+    var name = downloadName(meta);
+    var blob = new Blob([res.output], { type: meta.mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('Downloaded ' + name);
+  });
+
+  /* ------------- theme ------------- */
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    els.themeBtn.textContent = th === 'dark' ? '☀' : '☾';
+  }
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(LS_THEME); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') {
+      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    setTheme(saved);
+  })();
+  els.themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem(LS_THEME, next); } catch (e) {}
+  });
+
+  /* ------------- init ------------- */
+  setFormat('txt');
+})();
+</script>
+</body>
+</html>
