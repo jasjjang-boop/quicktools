@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Aspect Ratio Padder — Pad to 1:1, 4:5, 9:16 | QuickTools</title>
+<meta name="description" content="Pad any photo to 1:1, 4:5, 9:16 or 16:9 on a white, custom or transparent background. Resize to 2000 px and download PNG or JPG — free, no upload.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://jasjjang-boop.github.io/quicktools/tools/aspect-padder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickTools">
+<meta property="og:title" content="Image Aspect Ratio Padder — Pad Photos to 1:1, 4:5, 9:16">
+<meta property="og:description" content="Pad or crop any photo to the exact aspect ratio you need (1:1, 4:5, 9:16, 16:9) on a white, custom or transparent background. 100% in your browser.">
+<meta property="og:url" content="https://jasjjang-boop.github.io/quicktools/tools/aspect-padder/">
+<meta property="og:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuickTools Image Aspect Ratio Padder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Aspect Ratio Padder — Pad Photos to 1:1, 4:5, 9:16">
+<meta name="twitter:description" content="Pad or crop any photo to 1:1, 4:5, 9:16 or 16:9 with a white, custom or transparent background — runs entirely in your browser.">
+<meta name="twitter:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%232563eb'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%2310b981'/%3E%3Cpath d='M38 42l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('quicktools.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --bg:#f3f6fb; --bg2:#e9eef7; --card:#ffffff; --ink:#0f172a; --muted:#5b6779; --line:#dfe6f0;
+  --accent:#2563eb; --accent-2:#1d4ed8; --accent-soft:#e8efff; --on-accent:#ffffff;
+  --pass:#0e9f6e; --pass-bg:#e3f6ee; --warn:#b45309; --warn-bg:#fdf1cf; --fail:#dc2626; --fail-bg:#fee2e2;
+  --check:#dbe3ee;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 12px 34px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#090e1a; --bg2:#0d1425; --card:#111a2e; --ink:#e9effc; --muted:#94a3b8; --line:#1f2c47;
+  --accent:#5b8cff; --accent-2:#7aa2ff; --accent-soft:#17264a; --on-accent:#08101f;
+  --pass:#34d399; --pass-bg:#0c2b22; --warn:#fbbf24; --warn-bg:#30240a; --fail:#f87171; --fail-bg:#381416;
+  --check:#1b2740;
+  --shadow:0 12px 34px rgba(0,0,0,.42), 0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 500px at 50% -180px, var(--accent-soft), transparent 70%), var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15.5px; line-height:1.55; -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 48px}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+h1,h2,h3{letter-spacing:-.015em}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px;border-radius:9px;display:block}
+.brand .ver{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.top-tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .05s}
+.chip:hover{border-color:var(--accent)}
+.chip:active{transform:scale(.97)}
+
+/* hero */
+.hero{text-align:center;padding:24px 8px 20px}
+.hero h1{font-size:clamp(27px,4.2vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;font-weight:800}
+.hero p{max-width:740px;margin:0 auto 14px;color:var(--muted);font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 3px color-mix(in srgb, var(--pass) 22%, transparent)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0;font-size:17px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-head .hint{margin-top:2px}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border:1px solid transparent}
+.pill.muted{background:var(--bg2);color:var(--muted);border-color:var(--line)}
+.pill.ok{background:var(--pass-bg);color:var(--pass)}
+
+/* layout */
+.app{display:grid;grid-template-columns:1fr;gap:18px;grid-template-areas:"input" "options" "stats" "output"}
+.input-card{grid-area:input;min-width:0}
+.options-card{grid-area:options;min-width:0}
+.stats{grid-area:stats}
+.output-card{grid-area:output;min-width:0}
+@media (min-width:960px){
+  .app{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"input options" "stats stats" "output output"}
+}
+
+/* drop zone */
+.drop{
+  border:2px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius:var(--radius-sm);background:linear-gradient(180deg, var(--bg2), var(--card));
+  padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;
+  transition:border-color .15s, background .15s;margin-bottom:12px;
+}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop .up{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+.drop .up svg{width:20px;height:20px}
+.drop-title{font-weight:700;font-size:15px}
+.drop-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+.source-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.src-thumb{width:74px;height:74px;border-radius:10px;border:1px solid var(--line);object-fit:contain;background:var(--bg2);flex:none}
+.meta-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .05s, filter .15s, border-color .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent)}
+.btn.small{padding:7px 13px;font-size:13px;border-radius:9px}
+
+/* options */
+.field-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px}
+.field-label:first-of-type{margin-top:0}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;max-width:100%}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+html[data-theme="dark"] .seg button.on{background:var(--accent);color:var(--on-accent)}
+
+.ratio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.ratio-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:9px 11px;cursor:pointer;transition:border-color .15s, background .15s}
+html[data-theme="dark"] .ratio-btn{background:#0b1324}
+.ratio-btn:hover{border-color:color-mix(in srgb, var(--accent) 55%, var(--line))}
+.ratio-btn.on{border-color:var(--accent);background:var(--accent-soft)}
+.ratio-btn .r-name{font-weight:800;font-size:13.5px;line-height:1.25}
+.ratio-btn .r-note{font-size:11px;color:var(--muted);line-height:1.3}
+.inline-fields{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.num-input{width:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);padding:8px 10px;font:inherit;font-size:14px;outline:none}
+html[data-theme="dark"] .num-input{background:#0b1324}
+.num-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)}
+.quick-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick{font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--muted)}
+.quick:hover{border-color:var(--accent);color:var(--ink)}
+.range-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.range-row input[type="range"]{flex:1;accent-color:var(--accent);min-width:0}
+.range-val{font-size:13px;font-weight:700;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.opt-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-top:8px}
+html[data-theme="dark"] .opt-row{background:#0b1324}
+.opt-row.off{opacity:.55}
+.opt-row .opt-title{font-weight:700;font-size:13.5px;display:block}
+.opt-row .hint{display:block;font-size:12px}
+
+/* background swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:5px 11px 5px 6px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+html[data-theme="dark"] .swatch{background:#0b1324}
+.swatch:hover{border-color:var(--accent)}
+.swatch.on{border-color:var(--accent);background:var(--accent-soft)}
+.swatch i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(15,23,42,.18);flex:none;display:block}
+.swatch.transparent i{background-color:#fff;background-image:linear-gradient(45deg,#cbd5e1 25%, transparent 25%),linear-gradient(-45deg,#cbd5e1 25%, transparent 25%),linear-gradient(45deg, transparent 75%, #cbd5e1 75%),linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);background-size:10px 10px;background-position:0 0,0 5px,5px -5px,-5px 0}
+.swatch.custom{position:relative;overflow:hidden}
+.swatch.custom input[type="color"]{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.stat-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat-val{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:1px;overflow-wrap:anywhere}
+
+/* notice + stage */
+.notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:10px}
+.notice.error{background:var(--fail-bg);color:var(--fail)}
+.stage{
+  position:relative;display:grid;place-items:center;min-height:260px;border-radius:14px;border:1px solid var(--line);padding:14px;
+  background-color:var(--card);
+  background-image:linear-gradient(45deg, var(--check) 25%, transparent 25%),linear-gradient(-45deg, var(--check) 25%, transparent 25%),linear-gradient(45deg, transparent 75%, var(--check) 75%),linear-gradient(-45deg, transparent 75%, var(--check) 75%);
+  background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+.stage-empty{color:var(--muted);font-size:14px;font-weight:600;text-align:center;padding:20px}
+.preview{display:block;max-width:100%;max-height:min(70vh,520px);width:auto;height:auto;border-radius:6px;box-shadow:0 6px 22px rgba(15,23,42,.2)}
+.out-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+
+/* info sections */
+.info{margin-top:34px}
+.info h2{font-size:22px;margin:0 0 12px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
+.feature h3{margin:0 0 6px;font-size:15.5px}
+.feature p{margin:0;color:var(--muted);font-size:13.5px}
+.feature code,.faq details p code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 16px}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--accent);font-weight:700;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:600}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:520px){
+  .wrap{padding:0 16px 40px}
+  .card{padding:16px}
+  .ratio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .out-actions .btn{flex:1}
+}
+</style>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Aspect Ratio Padder",
+    "url": "https://jasjjang-boop.github.io/quicktools/tools/aspect-padder/",
+    "description": "Free in-browser tool that pads or crops any photo to a target aspect ratio (1:1, 4:5, 9:16, 16:9 and more) on a white, custom colour or transparent background, at original size or a chosen long edge, and downloads JPG, PNG or WebP.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser (Windows, macOS, Linux, Android, iOS)",
+    "browserRequirements": "Requires JavaScript and HTML canvas",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Pad an image to 1:1, 4:5, 9:16, 16:9, 2:3, 3:4, 1.91:1 or a custom ratio",
+      "Keep original pixels or resize to a chosen long edge such as 1080 or 2000 px",
+      "White, black, custom hex colour or transparent background",
+      "Fit inside with padding, or fill the frame and crop the edges",
+      "Download JPG, PNG or WebP — everything runs on your device"
+    ],
+    "isPartOf": { "@type": "WebSite", "name": "QuickTools", "url": "https://jasjjang-boop.github.io/quicktools/" },
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "QuickTools", "item": "https://jasjjang-boop.github.io/quicktools/" },
+      { "@type": "ListItem", "position": 2, "name": "Image Aspect Ratio Padder", "item": "https://jasjjang-boop.github.io/quicktools/tools/aspect-padder/" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I pad an image to 1:1 for Etsy or Amazon?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Load your photo, choose Square 1:1, pick Keep original size or Max long edge (2000 px is a common marketplace size), keep the background white and download the JPG. The photo is centred on a square canvas without stretching or cutting anything." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Fit inside (pad) and Fill frame (crop)?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Fit inside keeps the whole photo visible and fills the leftover space with your chosen background colour. Fill frame scales the photo until it covers the whole canvas and trims the overflowing edges — useful for Shorts, Reels and thumbnails where no background bars should show." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I pad an image with a transparent background?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the Transparent background option with PNG or WebP output. JPEG cannot store transparency, so if JPEG is selected the tool switches to PNG and tells you." }
+      },
+      {
+        "@type": "Question",
+        "name": "What image sizes should I use for Instagram, Shorts and thumbnails?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Common targets: 1:1 at 1080 × 1080 for square feed posts, 4:5 at 1080 × 1350 for Instagram portraits, 9:16 at 1080 × 1920 for Reels, Shorts, TikTok and Stories, and 16:9 at 1280 × 720 for YouTube thumbnails. Choose the ratio, then set Max long edge and click the matching number." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my photo uploaded anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read and redrawn with the HTML canvas API inside this browser tab. Nothing is uploaded, nothing is stored on a server and no account is needed." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the tool warn that the image is scaled up?",
+        "acceptedAnswer": { "@type": "Answer", "text": "When the target canvas is larger than your photo, the photo has to be enlarged and can look soft. Keep original size, or choose a smaller max long edge, to avoid upscaling." }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../../index.html" aria-label="QuickTools home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="14" y="14" width="15" height="15" rx="4" fill="#fff"/><rect x="35" y="14" width="15" height="15" rx="4" fill="#2563eb"/><rect x="14" y="35" width="15" height="15" rx="4" fill="#10b981"/><path d="M38 42l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Aspect Ratio Padder</span><span class="ver">v1.0 · free</span>
+    </a>
+    <div class="top-tools">
+      <a class="chip" href="../../index.html">← All tools</a>
+      <button type="button" class="chip" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Pad any photo to the exact aspect ratio you need</h1>
+    <p>Resize a photo to 1:1, 4:5, 9:16 or 16:9 with clean background padding — white, a custom colour or transparent — and download JPG, PNG or WebP. Nothing leaves your browser.</p>
+    <span class="badge"><span class="dot"></span>100% on-device · no upload · no account</span>
+  </section>
+
+  <main class="app">
+    <section class="card input-card">
+      <div class="card-head">
+        <div>
+          <h2>1 · Add a photo</h2>
+          <p class="hint">Drop an image, choose one, or paste from the clipboard.</p>
+        </div>
+        <span class="pill muted" id="sourcePill" hidden>—</span>
+      </div>
+      <div class="drop" id="drop">
+        <div class="up" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg></div>
+        <div class="drop-title">Drop your photo here</div>
+        <div class="hint">or click to choose · or paste with Ctrl+V · JPG, PNG, WebP, GIF up to 25 MB</div>
+        <div class="drop-actions">
+          <button type="button" class="btn primary small" id="chooseBtn">Choose image</button>
+          <button type="button" class="btn ghost small" id="sampleBtn">Try a sample</button>
+          <button type="button" class="btn ghost small" id="clearBtn">Clear</button>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <div class="source-row">
+        <img id="srcThumb" class="src-thumb" alt="Source image preview" hidden>
+        <p class="hint" id="fileMeta">No image loaded yet.</p>
+      </div>
+    </section>
+
+    <section class="card options-card">
+      <div class="card-head">
+        <div>
+          <h2>2 · Choose ratio &amp; size</h2>
+          <p class="hint">The preview updates as you change any option.</p>
+        </div>
+      </div>
+
+      <div class="field-label" id="ratioLabel">Aspect ratio</div>
+      <div class="ratio-grid" id="ratioGrid" role="group" aria-labelledby="ratioLabel">
+        <button type="button" class="ratio-btn on" data-ratio="1:1" data-w="1" data-h="1"><span class="r-name">Square 1:1</span><span class="r-note">Etsy · Amazon · IG feed</span></button>
+        <button type="button" class="ratio-btn" data-ratio="4:5" data-w="4" data-h="5"><span class="r-name">Portrait 4:5</span><span class="r-note">Instagram · Etsy</span></button>
+        <button type="button" class="ratio-btn" data-ratio="9:16" data-w="9" data-h="16"><span class="r-name">Vertical 9:16</span><span class="r-note">Shorts · Reels · TikTok</span></button>
+        <button type="button" class="ratio-btn" data-ratio="16:9" data-w="16" data-h="9"><span class="r-name">Landscape 16:9</span><span class="r-note">YouTube · thumbnails</span></button>
+        <button type="button" class="ratio-btn" data-ratio="2:3" data-w="2" data-h="3"><span class="r-name">Portrait 2:3</span><span class="r-note">Pinterest · prints</span></button>
+        <button type="button" class="ratio-btn" data-ratio="3:4" data-w="3" data-h="4"><span class="r-name">Portrait 3:4</span><span class="r-note">Photos · covers</span></button>
+        <button type="button" class="ratio-btn" data-ratio="1.91:1" data-w="1.91" data-h="1"><span class="r-name">Link preview 1.91:1</span><span class="r-note">Open Graph · LinkedIn</span></button>
+        <button type="button" class="ratio-btn" data-ratio="custom"><span class="r-name">Custom ratio</span><span class="r-note">Type any W : H</span></button>
+      </div>
+      <div class="inline-fields" id="customRatioRow" hidden>
+        <label class="hint" for="customW">Width ratio</label>
+        <input class="num-input" id="customW" type="number" inputmode="numeric" min="1" max="100" step="1" value="4">
+        <span class="hint">:</span>
+        <label class="hint" for="customH">Height ratio</label>
+        <input class="num-input" id="customH" type="number" inputmode="numeric" min="1" max="100" step="1" value="5">
+      </div>
+
+      <div class="field-label" id="sizeLabel">Output size</div>
+      <div class="seg" id="sizeSeg" role="group" aria-labelledby="sizeLabel">
+        <button type="button" data-size="original" class="on">Keep original size</button>
+        <button type="button" data-size="longEdge">Max long edge</button>
+      </div>
+      <div id="longEdgeRow" hidden>
+        <div class="inline-fields">
+          <label class="hint" for="longEdgeInput">Longest side (px)</label>
+          <input class="num-input" id="longEdgeInput" type="number" inputmode="numeric" min="1" max="8192" step="1" value="2000">
+        </div>
+        <div class="quick-row" aria-label="Common long-edge sizes">
+          <button type="button" class="quick" data-edge="1080">1080</button>
+          <button type="button" class="quick" data-edge="1280">1280</button>
+          <button type="button" class="quick" data-edge="1350">1350</button>
+          <button type="button" class="quick" data-edge="1920">1920</button>
+          <button type="button" class="quick" data-edge="2000">2000</button>
+        </div>
+      </div>
+
+      <div class="field-label" id="fitLabel">Placement</div>
+      <div class="seg" id="fitSeg" role="group" aria-labelledby="fitLabel">
+        <button type="button" data-fit="pad" class="on">Fit inside (pad)</button>
+        <button type="button" data-fit="crop">Fill frame (crop)</button>
+      </div>
+      <div class="range-row" id="marginRow">
+        <label class="hint" for="marginRange">Inner margin</label>
+        <input type="range" id="marginRange" min="0" max="20" step="1" value="0">
+        <span class="range-val" id="marginVal">0%</span>
+      </div>
+
+      <div class="field-label" id="bgLabel">Background</div>
+      <div class="swatches" id="bgSwatches" role="group" aria-labelledby="bgLabel">
+        <button type="button" class="swatch on" data-bg="#ffffff"><i style="background:#ffffff"></i>White</button>
+        <button type="button" class="swatch" data-bg="#000000"><i style="background:#000000"></i>Black</button>
+        <button type="button" class="swatch" data-bg="#f1f5f9"><i style="background:#f1f5f9"></i>Light gray</button>
+        <button type="button" class="swatch" data-bg="transparent"><i class=""></i>Transparent</button>
+        <label class="swatch custom" id="customSwatch"><input type="color" id="bgColor" value="#2563eb" aria-label="Custom background colour"><span>Custom</span></label>
+      </div>
+
+      <div class="field-label" id="fmtLabel">File format</div>
+      <div class="seg" id="fmtSeg" role="group" aria-labelledby="fmtLabel">
+        <button type="button" data-fmt="auto" class="on">Auto</button>
+        <button type="button" data-fmt="jpeg">JPG</button>
+        <button type="button" data-fmt="png">PNG</button>
+        <button type="button" data-fmt="webp">WebP</button>
+      </div>
+      <div class="range-row" id="qualityRow">
+        <label class="hint" for="qualityRange">JPG / WebP quality</label>
+        <input type="range" id="qualityRange" min="40" max="100" step="5" value="90">
+        <span class="range-val" id="qualityVal">90%</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-live="polite" aria-label="Output statistics">
+      <div class="stat"><div class="stat-label">Output size</div><div class="stat-val" id="statOut">—</div><div class="stat-sub" id="statOutSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Aspect ratio</div><div class="stat-val" id="statRatio">—</div><div class="stat-sub" id="statRatioSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Image placed</div><div class="stat-val" id="statPlaced">—</div><div class="stat-sub" id="statPlacedSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">Padding</div><div class="stat-val" id="statPad">—</div><div class="stat-sub" id="statPadSub">&nbsp;</div></div>
+      <div class="stat"><div class="stat-label">File</div><div class="stat-val" id="statFmt">—</div><div class="stat-sub" id="statFmtSub">&nbsp;</div></div>
+    </section>
+
+    <section class="card output-card">
+      <div class="card-head">
+        <div>
+          <h2>3 · Preview &amp; download</h2>
+          <p class="hint" id="previewHint">The padded result appears here. Checkerboard = transparent background.</p>
+        </div>
+        <span class="pill" id="outRatioPill">—</span>
+      </div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="stage" id="stage">
+        <div class="stage-empty" id="stageEmpty">Load a photo above to see the padded preview here.</div>
+        <canvas id="outCanvas" class="preview" aria-label="Padded image preview" hidden></canvas>
+      </div>
+      <div class="out-actions">
+        <button type="button" class="btn primary" id="downloadBtn" disabled>Download image</button>
+        <button type="button" class="btn ghost" id="copyBtn" disabled>Copy image</button>
+        <span class="hint" id="saveHint">No image loaded yet</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="info">
+    <h2>What this aspect ratio padder does</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Exact ratios, no stretching</h3>
+        <p>Pick 1:1, 4:5, 9:16, 16:9, 2:3, 3:4, 1.91:1 or type a custom ratio. The photo keeps its proportions and is centred on the new canvas.</p>
+      </div>
+      <div class="feature">
+        <h3>Pad or crop</h3>
+        <p><strong>Fit inside</strong> adds background padding around the whole photo. <strong>Fill frame</strong> scales up and crops the edges when the frame must be completely filled.</p>
+      </div>
+      <div class="feature">
+        <h3>Any background</h3>
+        <p>White for marketplaces, a custom hex colour for brand posts, or transparent PNG/WebP for stickers, thumbnails and overlays.</p>
+      </div>
+      <div class="feature">
+        <h3>Marketplace-ready sizes</h3>
+        <p>Keep original pixels or set a max long edge such as 1080, 1350, 1920 or 2000 px, then download JPG, PNG or WebP.</p>
+      </div>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details open>
+        <summary>How do I pad an image to 1:1 for Etsy or Amazon?</summary>
+        <p>Load your photo, choose <strong>Square 1:1</strong>, pick <em>Keep original size</em> or <em>Max long edge</em> (2000 px is a common marketplace size), keep the background white and download the JPG. The photo is centred on a square canvas without stretching or cutting anything.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Fit inside (pad) and Fill frame (crop)?</summary>
+        <p><strong>Fit inside</strong> keeps the whole photo visible and fills the leftover space with your chosen background colour. <strong>Fill frame</strong> scales the photo until it covers the whole canvas and trims the overflowing edges — useful for Shorts, Reels and thumbnails where no background bars should show.</p>
+      </details>
+      <details>
+        <summary>Can I pad an image with a transparent background?</summary>
+        <p>Yes. Choose the <strong>Transparent</strong> background option with PNG or WebP output. JPEG cannot store transparency, so if JPEG is selected the tool switches to PNG and tells you.</p>
+      </details>
+      <details>
+        <summary>What image sizes should I use for Instagram, Shorts and thumbnails?</summary>
+        <p>Common targets: <code>1:1</code> at 1080 × 1080 for square feed posts, <code>4:5</code> at 1080 × 1350 for Instagram portraits, <code>9:16</code> at 1080 × 1920 for Reels, Shorts, TikTok and Stories, and <code>16:9</code> at 1280 × 720 for YouTube thumbnails. Choose the ratio, then set <em>Max long edge</em> and click the matching number.</p>
+      </details>
+      <details>
+        <summary>Is my photo uploaded anywhere?</summary>
+        <p>No. The image is read and redrawn with the HTML canvas API inside this browser tab. Nothing is uploaded, nothing is stored on a server and no account is needed.</p>
+      </details>
+      <details>
+        <summary>Why does the tool warn that the image is scaled up?</summary>
+        <p>When the target canvas is larger than your photo, the photo has to be enlarged and can look soft. Keep <em>Keep original size</em>, or choose a smaller <em>Max long edge</em>, to avoid upscaling.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div>Image Aspect Ratio Padder v1.0 — part of <a href="../../index.html">QuickTools</a>. Your photo is processed in this browser tab. Nothing is uploaded, stored or tracked.</div>
+    <div class="foot-links">
+      <a href="../../index.html">All tools</a>
+      <a href="../../about.html">About</a>
+      <a href="../../privacy.html">Privacy</a>
+    </div>
+    <div>Independent tool — not affiliated with, endorsed by or sponsored by Instagram, Etsy, Amazon, YouTube, TikTok, Pinterest or any other platform.</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Core = window.AspectPadderCore;
+  if (!Core) { return; }
+  function $(id) { return document.getElementById(id); }
+
+  var MAX_FILE_BYTES = 25 * 1024 * 1024;
+  var LS_THEME = 'quicktools.theme';
+
+  var state = {
+    img: null, srcW: 0, srcH: 0, fileName: '', fileSize: 0, thumbUrl: '',
+    ratioId: '1:1', customW: 4, customH: 5,
+    sizeMode: 'original', longEdge: 2000,
+    fit: 'pad', marginPct: 0,
+    bg: '#ffffff', format: 'auto', quality: 0.9,
+    plan: null, out: null, filename: '', outBytes: 0
+  };
+
+  var els = {
+    drop: $('drop'), fileInput: $('fileInput'), chooseBtn: $('chooseBtn'), sampleBtn: $('sampleBtn'), clearBtn: $('clearBtn'),
+    srcThumb: $('srcThumb'), sourcePill: $('sourcePill'), fileMeta: $('fileMeta'),
+    ratioGrid: $('ratioGrid'), customRatioRow: $('customRatioRow'), customW: $('customW'), customH: $('customH'),
+    sizeSeg: $('sizeSeg'), longEdgeRow: $('longEdgeRow'), longEdgeInput: $('longEdgeInput'),
+    fitSeg: $('fitSeg'), marginRange: $('marginRange'), marginVal: $('marginVal'), marginRow: $('marginRow'),
+    bgSwatches: $('bgSwatches'), bgColor: $('bgColor'), customSwatch: $('customSwatch'),
+    fmtSeg: $('fmtSeg'), qualityRange: $('qualityRange'), qualityVal: $('qualityVal'), qualityRow: $('qualityRow'),
+    notice: $('notice'), stage: $('stage'), stageEmpty: $('stageEmpty'), canvas: $('outCanvas'),
+    statOut: $('statOut'), statOutSub: $('statOutSub'), statRatio: $('statRatio'), statRatioSub: $('statRatioSub'),
+    statPlaced: $('statPlaced'), statPlacedSub: $('statPlacedSub'), statPad: $('statPad'), statPadSub: $('statPadSub'),
+    statFmt: $('statFmt'), statFmtSub: $('statFmtSub'), outRatioPill: $('outRatioPill'),
+    downloadBtn: $('downloadBtn'), copyBtn: $('copyBtn'), saveHint: $('saveHint'),
+    toast: $('toast'), themeBtn: $('themeBtn')
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2400);
+  }
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  var fmtN = Core.fmtNum;
+
+  /* ------------- state helpers ------------- */
+  function currentRatio() {
+    if (state.ratioId === 'custom') {
+      var w = Math.round(Number(state.customW));
+      var h = Math.round(Number(state.customH));
+      if (w >= 1 && h >= 1 && w <= 100 && h <= 100) return { w: w, h: h };
+      return null;
+    }
+    var b = els.ratioGrid.querySelector('button[data-ratio="' + state.ratioId + '"]');
+    if (!b) return null;
+    return { w: parseFloat(b.getAttribute('data-w')), h: parseFloat(b.getAttribute('data-h')) };
+  }
+
+  function setActive(container, attr, value) {
+    var btns = container.querySelectorAll('button[' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === value;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function syncControls() {
+    els.customRatioRow.hidden = state.ratioId !== 'custom';
+    els.longEdgeRow.hidden = state.sizeMode !== 'longEdge';
+    var crop = state.fit === 'crop';
+    els.marginRange.disabled = crop;
+    els.marginRow.classList.toggle('off', crop);
+    var eff = Core.resolveOutput(state.format, state.bg);
+    var png = eff.format === 'png';
+    els.qualityRange.disabled = png;
+    els.qualityRow.classList.toggle('off', png);
+  }
+
+  /* ------------- render ------------- */
+  var drawToken = 0;
+  var blobTimer = null;
+
+  function resetStats() {
+    els.statOut.textContent = '—'; els.statOutSub.innerHTML = '&nbsp;';
+    els.statRatio.textContent = '—'; els.statRatioSub.innerHTML = '&nbsp;';
+    els.statPlaced.textContent = '—'; els.statPlacedSub.innerHTML = '&nbsp;';
+    els.statPad.textContent = '—'; els.statPadSub.innerHTML = '&nbsp;';
+    els.statFmt.textContent = '—'; els.statFmtSub.innerHTML = '&nbsp;';
+    els.outRatioPill.textContent = '—';
+  }
+
+  function render() {
+    syncControls();
+    var out = Core.resolveOutput(state.format, state.bg);
+    var ratio = currentRatio();
+
+    if (!state.img) {
+      state.plan = null; state.out = out; state.filename = '';
+      els.canvas.hidden = true; els.stageEmpty.hidden = false;
+      els.notice.hidden = true;
+      els.downloadBtn.disabled = true; els.copyBtn.disabled = true;
+      els.downloadBtn.textContent = 'Download image';
+      els.saveHint.textContent = 'No image loaded yet';
+      els.outRatioPill.textContent = '—';
+      resetStats();
+      return;
+    }
+
+    var plan = Core.plan(state.srcW, state.srcH, {
+      ratioW: ratio ? ratio.w : 0,
+      ratioH: ratio ? ratio.h : 0,
+      sizeMode: state.sizeMode,
+      longEdge: state.longEdge,
+      fit: state.fit,
+      marginPct: state.marginPct
+    });
+    state.plan = plan;
+    state.out = out;
+
+    var blocked = !plan.ok || plan.errors.length > 0;
+    var msgs = [];
+    if (!plan.ok) msgs.push(plan.error);
+    if (plan.ok) {
+      for (var i = 0; i < plan.errors.length; i++) msgs.push(plan.errors[i]);
+      for (var j = 0; j < plan.warnings.length; j++) msgs.push(plan.warnings[j]);
+    }
+    for (var k = 0; k < out.notes.length; k++) msgs.push(out.notes[k]);
+    if (msgs.length) {
+      els.notice.hidden = false;
+      els.notice.textContent = msgs.join(' ');
+      els.notice.className = 'notice' + (blocked ? ' error' : '');
+    } else {
+      els.notice.hidden = true;
+    }
+
+    var l = plan.layout;
+    if (plan.ok && l) {
+      var tw = plan.target.width, th = plan.target.height;
+      els.statOut.textContent = fmtN(tw) + ' × ' + fmtN(th);
+      els.statOutSub.textContent = state.sizeMode === 'longEdge' ? ('long edge ' + fmtN(state.longEdge) + ' px') : 'original pixels kept';
+      els.statRatio.textContent = plan.ratioLabel;
+      els.statRatioSub.textContent = 'source ' + plan.sourceRatioLabel + ' · ' + plan.ratioDecimal + ':1';
+      els.statPlaced.textContent = fmtN(l.dw) + ' × ' + fmtN(l.dh);
+      els.statPlacedSub.textContent = l.fit === 'crop' ? 'covering the frame' : ('scale ' + Core.formatScale(l.scale));
+      if (l.fit === 'crop') {
+        els.statPad.textContent = Math.round(l.croppedPct * 100) + '%';
+        els.statPadSub.textContent = 'cropped from the edges';
+      } else {
+        els.statPad.textContent = fmtN(l.padLeft + l.padRight + l.padTop + l.padBottom) + ' px';
+        els.statPadSub.textContent = 'L ' + fmtN(l.padLeft) + ' · R ' + fmtN(l.padRight) + ' · T ' + fmtN(l.padTop) + ' · B ' + fmtN(l.padBottom);
+      }
+      els.statFmt.textContent = out.format.toUpperCase();
+      els.statFmtSub.textContent = out.background === 'transparent' ? 'transparent background' : ('bg ' + out.background);
+      els.outRatioPill.textContent = plan.ratioLabel;
+    } else {
+      resetStats();
+    }
+
+    if (blocked) {
+      els.canvas.hidden = true; els.stageEmpty.hidden = false;
+      els.downloadBtn.disabled = true; els.copyBtn.disabled = true;
+      els.saveHint.textContent = 'Output unavailable — see the notice above';
+      return;
+    }
+
+    // draw
+    var token = ++drawToken;
+    var canvas = els.canvas;
+    canvas.width = plan.target.width;
+    canvas.height = plan.target.height;
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (out.background !== 'transparent') {
+      ctx.fillStyle = out.background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.imageSmoothingEnabled = true;
+    try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
+    ctx.drawImage(state.img, l.dx, l.dy, l.dw, l.dh);
+
+    els.stageEmpty.hidden = true;
+    canvas.hidden = false;
+
+    state.filename = Core.outputFilename(state.fileName || 'image', plan.target.width, plan.target.height, out.ext);
+    els.saveHint.textContent = state.filename;
+    els.downloadBtn.disabled = false;
+    els.downloadBtn.textContent = 'Download ' + out.ext.slice(1).toUpperCase();
+    els.copyBtn.disabled = false;
+
+    if (blobTimer) clearTimeout(blobTimer);
+    blobTimer = setTimeout(function () { measureSize(token); }, 260);
+  }
+
+  function measureSize(token) {
+    blobTimer = null;
+    if (token !== drawToken) return;
+    var plan = state.plan, out = state.out;
+    if (!plan || !plan.ok || !out || !state.img) return;
+    if (els.canvas.hidden) return;
+    var q = out.format === 'png' ? undefined : state.quality;
+    try {
+      els.canvas.toBlob(function (blob) {
+        if (token !== drawToken) return;
+        if (!blob) { els.saveHint.textContent = state.filename; return; }
+        state.outBytes = blob.size;
+        els.saveHint.textContent = state.filename + ' · ' + formatBytes(blob.size);
+      }, out.mime, q);
+    } catch (e) {
+      els.saveHint.textContent = state.filename;
+    }
+  }
+
+  var renderTimer = null;
+  function scheduleRender() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(function () { renderTimer = null; render(); }, 90);
+  }
+  function renderNow() {
+    if (renderTimer) { clearTimeout(renderTimer); renderTimer = null; }
+    render();
+  }
+
+  /* ------------- ratio picker ------------- */
+  els.ratioGrid.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-ratio]') : null;
+    if (!b) return;
+    state.ratioId = b.getAttribute('data-ratio');
+    setActive(els.ratioGrid, 'data-ratio', state.ratioId);
+    renderNow();
+  });
+  function onCustomInput() {
+    state.customW = Number(els.customW.value);
+    state.customH = Number(els.customH.value);
+    scheduleRender();
+  }
+  els.customW.addEventListener('input', onCustomInput);
+  els.customH.addEventListener('input', onCustomInput);
+
+  /* ------------- size mode ------------- */
+  els.sizeSeg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-size]') : null;
+    if (!b) return;
+    state.sizeMode = b.getAttribute('data-size');
+    setActive(els.sizeSeg, 'data-size', state.sizeMode);
+    renderNow();
+  });
+  els.longEdgeInput.addEventListener('input', function () {
+    var v = Math.round(Number(els.longEdgeInput.value));
+    state.longEdge = (isFinite(v) && v > 0) ? v : 0;
+    scheduleRender();
+  });
+  els.longEdgeRow.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-edge]') : null;
+    if (!b) return;
+    var v = Number(b.getAttribute('data-edge'));
+    els.longEdgeInput.value = String(v);
+    state.longEdge = v;
+    renderNow();
+  });
+
+  /* ------------- placement ------------- */
+  els.fitSeg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-fit]') : null;
+    if (!b) return;
+    state.fit = b.getAttribute('data-fit');
+    setActive(els.fitSeg, 'data-fit', state.fit);
+    renderNow();
+  });
+  els.marginRange.addEventListener('input', function () {
+    state.marginPct = Number(els.marginRange.value) || 0;
+    els.marginVal.textContent = state.marginPct + '%';
+    scheduleRender();
+  });
+
+  /* ------------- background ------------- */
+  els.bgSwatches.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-bg]') : null;
+    if (!b) return;
+    state.bg = b.getAttribute('data-bg');
+    var sw = els.bgSwatches.querySelectorAll('button[data-bg]');
+    for (var i = 0; i < sw.length; i++) sw[i].classList.toggle('on', sw[i] === b);
+    els.customSwatch.classList.remove('on');
+    renderNow();
+  });
+  els.bgColor.addEventListener('input', function () {
+    state.bg = els.bgColor.value;
+    var sw = els.bgSwatches.querySelectorAll('button[data-bg]');
+    for (var i = 0; i < sw.length; i++) sw[i].classList.remove('on');
+    els.customSwatch.classList.add('on');
+    scheduleRender();
+  });
+
+  /* ------------- format & quality ------------- */
+  els.fmtSeg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-fmt]') : null;
+    if (!b) return;
+    state.format = b.getAttribute('data-fmt');
+    setActive(els.fmtSeg, 'data-fmt', state.format);
+    renderNow();
+  });
+  els.qualityRange.addEventListener('input', function () {
+    var pct = Number(els.qualityRange.value) || 90;
+    state.quality = Core.clampQuality(pct);
+    els.qualityVal.textContent = pct + '%';
+    if (state.img && state.plan && state.plan.ok) {
+      var token = drawToken;
+      if (blobTimer) clearTimeout(blobTimer);
+      blobTimer = setTimeout(function () { measureSize(token); }, 220);
+    }
+  });
+
+  /* ------------- file loading ------------- */
+  function loadBlob(blob, name) {
+    if (!blob) return;
+    if (blob.size > MAX_FILE_BYTES) { toast('That image is larger than 25 MB — try a smaller file'); return; }
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      if (!img.naturalWidth || !img.naturalHeight) { URL.revokeObjectURL(url); toast('Could not read that image'); return; }
+      if (state.thumbUrl) { URL.revokeObjectURL(state.thumbUrl); }
+      state.thumbUrl = url;
+      state.img = img;
+      state.srcW = img.naturalWidth;
+      state.srcH = img.naturalHeight;
+      state.fileName = name || 'image';
+      state.fileSize = blob.size;
+      els.srcThumb.src = url;
+      els.srcThumb.hidden = false;
+      els.sourcePill.hidden = false;
+      els.sourcePill.textContent = Core.formatDims(state.srcW, state.srcH);
+      els.sourcePill.className = 'pill ok';
+      els.fileMeta.textContent = (name || 'image') + ' · ' + Core.formatDims(state.srcW, state.srcH) + ' px · ' + formatBytes(blob.size);
+      renderNow();
+      toast('Loaded ' + (name || 'image'));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast('That file is not an image this browser can open'); };
+    img.src = url;
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) { toast('Please choose an image file (JPG, PNG, WebP or GIF)'); return; }
+    loadBlob(file, file.name || 'image');
+  }
+
+  els.chooseBtn.addEventListener('click', function (e) { e.stopPropagation(); els.fileInput.click(); });
+  els.drop.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('button')) return;
+    els.fileInput.click();
+  });
+  els.fileInput.addEventListener('change', function () {
+    if (els.fileInput.files && els.fileInput.files[0]) loadFile(els.fileInput.files[0]);
+    els.fileInput.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    els.drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); els.drop.classList.add('drag'); });
+  });
+  ['dragleave', 'dragend'].forEach(function (ev) {
+    els.drop.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); els.drop.classList.remove('drag'); });
+  });
+  els.drop.addEventListener('drop', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    els.drop.classList.remove('drag');
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+  });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) {
+    e.preventDefault();
+    if (e.target === els.drop || (els.drop.contains && els.drop.contains(e.target))) return;
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
+  });
+  window.addEventListener('paste', function (e) {
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        var f = items[i].getAsFile();
+        if (f) { loadBlob(f, 'pasted-image.' + (f.type.split('/')[1] || 'png')); e.preventDefault(); return; }
+      }
+    }
+  });
+
+  /* ------------- sample & clear ------------- */
+  function makeSample() {
+    var c = document.createElement('canvas');
+    c.width = 1200; c.height = 800;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 1200, 800);
+    g.addColorStop(0, '#2563eb'); g.addColorStop(0.55, '#7c3aed'); g.addColorStop(1, '#f97316');
+    x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
+    x.fillStyle = 'rgba(255,255,255,0.16)';
+    x.beginPath(); x.arc(960, 180, 150, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(190, 660, 220, 0, Math.PI * 2); x.fill();
+    x.fillStyle = 'rgba(15,23,42,0.38)'; x.fillRect(0, 560, 1200, 240);
+    x.fillStyle = '#ffffff';
+    x.font = '800 64px -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    x.fillText('Sample photo', 64, 642);
+    x.font = '600 34px -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    x.fillStyle = 'rgba(255,255,255,0.88)';
+    x.fillText('1200 × 800 px · 3:2 landscape', 64, 702);
+    c.toBlob(function (blob) { if (blob) loadBlob(blob, 'sample-1200x800.png'); }, 'image/png');
+  }
+  els.sampleBtn.addEventListener('click', function (e) { e.stopPropagation(); makeSample(); });
+  els.clearBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (state.thumbUrl) { URL.revokeObjectURL(state.thumbUrl); state.thumbUrl = ''; }
+    state.img = null; state.srcW = 0; state.srcH = 0; state.fileName = ''; state.fileSize = 0;
+    els.srcThumb.hidden = true; els.srcThumb.removeAttribute('src');
+    els.sourcePill.hidden = true;
+    els.fileMeta.textContent = 'No image loaded yet.';
+    renderNow();
+    toast('Cleared');
+  });
+
+  /* ------------- download & copy ------------- */
+  els.downloadBtn.addEventListener('click', function () {
+    var plan = state.plan, out = state.out;
+    if (!state.img || !plan || !plan.ok || plan.errors.length) return;
+    var name = Core.outputFilename(state.fileName || 'image', plan.target.width, plan.target.height, out.ext);
+    var q = out.format === 'png' ? undefined : state.quality;
+    els.canvas.toBlob(function (blob) {
+      if (!blob) { toast('Could not export this image — try a smaller output size'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast('Downloaded ' + name + ' (' + formatBytes(blob.size) + ')');
+    }, out.mime, q);
+  });
+
+  els.copyBtn.addEventListener('click', function () {
+    if (!state.img || !state.plan || !state.plan.ok) return;
+    if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) {
+      toast('Image copy is not supported in this browser — use Download instead');
+      return;
+    }
+    els.canvas.toBlob(function (blob) {
+      if (!blob) { toast('Could not copy this image — use Download instead'); return; }
+      try {
+        var item = new ClipboardItem({ 'image/png': blob });
+        navigator.clipboard.write([item]).then(function () {
+          toast('Copied image to clipboard');
+        }, function () {
+          toast('Copy blocked by the browser — use Download instead');
+        });
+      } catch (err) {
+        toast('Copy blocked by the browser — use Download instead');
+      }
+    }, 'image/png');
+  });
+
+  /* ------------- theme ------------- */
+  function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
+    els.themeBtn.textContent = th === 'dark' ? '☀' : '☾';
+  }
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(LS_THEME); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') {
+      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    setTheme(saved);
+  })();
+  els.themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem(LS_THEME, next); } catch (e) {}
+  });
+
+  /* ------------- init ------------- */
+  setActive(els.ratioGrid, 'data-ratio', state.ratioId);
+  setActive(els.sizeSeg, 'data-size', state.sizeMode);
+  setActive(els.fitSeg, 'data-fit', state.fit);
+  setActive(els.fmtSeg, 'data-fmt', state.format);
+  renderNow();
+})();
+</script>
+</body>
+</html>

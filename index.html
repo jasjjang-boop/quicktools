@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QuickTools — Free Micro Web Tools for Creators &amp; Sellers</title>
-<meta name="description" content="Free, private browser tools for creators and sellers: MainShot main-image checker, SRT/VTT subtitle cleaner, and more on the way. No upload, no signup, $0.">
+<meta name="description" content="Free, private browser tools for creators and sellers: MainShot image checker, SRT/VTT subtitle cleaner, aspect ratio padder and more. No upload, no signup, $0.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#2563eb">
 <link rel="canonical" href="https://jasjjang-boop.github.io/quicktools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuickTools">
 <meta property="og:title" content="QuickTools — Free Micro Web Tools for Creators &amp; Sellers">
-<meta property="og:description" content="Small, single-purpose browser tools that run 100% on your device. Check marketplace main images with MainShot, clean SRT/VTT subtitles, and more.">
+<meta property="og:description" content="Small, single-purpose browser tools that run 100% on your device. Check marketplace main images with MainShot, clean SRT/VTT subtitles, pad photos to any aspect ratio, and more.">
 <meta property="og:url" content="https://jasjjang-boop.github.io/quicktools/">
 <meta property="og:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="QuickTools — free browser tools for creators and sellers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QuickTools — Free Micro Web Tools for Creators &amp; Sellers">
-<meta name="twitter:description" content="Small, single-purpose browser tools that run 100% on your device: MainShot main-image checker, SRT/VTT subtitle cleaner, and more.">
+<meta name="twitter:description" content="Small, single-purpose browser tools that run 100% on your device: MainShot image checker, SRT/VTT subtitle cleaner, aspect ratio padder, and more.">
 <meta name="twitter:image" content="https://jasjjang-boop.github.io/quicktools/assets/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23fff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%232563eb'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%2310b981'/%3E%3Cpath d='M38 42l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
@@ -102,6 +102,13 @@ button{font:inherit;color:inherit}
 .btn.primary:hover{filter:brightness(1.06)}
 .tool-note{font-size:12px;color:var(--muted);margin:0}
 
+/* family / browser extension */
+.family-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px}
+.family-card .f-ico{width:44px;height:44px;border-radius:12px;flex:none;display:block}
+.family-card .f-body{flex:1;min-width:220px}
+.family-card h3{margin:0 0 2px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.family-card p{margin:0;color:var(--muted);font-size:13.5px}
+
 /* coming next */
 .next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .next-card{background:var(--card);border:1px dashed color-mix(in srgb, var(--warn) 40%, var(--line));border-radius:var(--radius-sm);padding:16px;display:flex;flex-direction:column;gap:8px}
@@ -147,7 +154,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     "name": "QuickTools",
     "alternateName": "QuickTools — Free Micro Web Tools",
     "url": "https://jasjjang-boop.github.io/quicktools/",
-    "description": "Free, private browser tools for creators and sellers: MainShot main-image checker, SRT/VTT subtitle cleaner, and more on the way.",
+    "description": "Free, private browser tools for creators and sellers: MainShot image checker, SRT/VTT subtitle cleaner, aspect ratio padder and more.",
     "inLanguage": "en"
   },
   {
@@ -182,6 +189,20 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
           "isAccessibleForFree": true,
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Image Aspect Ratio Padder",
+          "url": "https://jasjjang-boop.github.io/quicktools/tools/aspect-padder/",
+          "description": "Pad or crop a photo to 1:1, 4:5, 9:16, 16:9 or a custom ratio on a white, custom or transparent background, resize to a chosen long edge, and download JPG, PNG or WebP.",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Any modern browser",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
       }
     ]
   },
@@ -193,6 +214,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         "@type": "Question",
         "name": "Are these tools really free?",
         "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I pad photos for Instagram, Shorts, Etsy or Amazon?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Image Aspect Ratio Padder makes 1:1 (1080 × 1080), 4:5 (1080 × 1350), 9:16 (1080 × 1920) and 16:9 (1280 × 720) versions from your own photo, with white padding for marketplaces or transparent PNG for overlays. Everything runs in your browser." }
       },
       {
         "@type": "Question",
@@ -237,7 +263,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     <h1>Free browser tools for creators &amp; sellers</h1>
     <p>Small, single-purpose web tools that do one job well — check and fix marketplace images, clean subtitles, and more. Every tool runs on your device: no uploads, no accounts, no waiting.</p>
     <span class="badge"><span class="dot"></span>Free · 100% in your browser · no signup</span>
-    <div class="hero-meta">2 tools available now · 3 planned · $0 to use</div>
+    <div class="hero-meta">3 tools available now · 2 planned · $0 to use</div>
   </section>
 
   <section class="section" id="tools">
@@ -270,7 +296,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
             <h3>Subtitle Cleaner &amp; Timestamp Remover</h3>
             <p class="tool-sub">SRT / VTT → clean text, SRT or VTT</p>
           </div>
-          <span class="pill new">New</span>
+          <span class="pill live">Live</span>
         </div>
         <p class="tool-desc">Paste or drop an SRT or VTT file to strip timestamps and styling, merge wrapped lines, convert SRT ↔ VTT ↔ TXT, and see word count and reading time.</p>
         <div class="tags">
@@ -279,6 +305,32 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         <a class="btn primary" href="tools/subtitle-cleaner/index.html">Open Subtitle Cleaner →</a>
         <p class="tool-note">Runs right here — no file leaves your browser.</p>
       </article>
+
+      <article class="tool-card">
+        <div class="tool-top">
+          <svg class="tool-icon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="9" y="19" width="24" height="26" rx="4" fill="#fff"/><rect x="31" y="9" width="24" height="46" rx="5" fill="#2563eb"/><path d="M16 39l5-6 4 4 4-5" fill="none" stroke="#0b1220" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="24" r="5" fill="#fff"/></svg>
+          <div class="tool-title-wrap">
+            <h3>Image Aspect Ratio Padder</h3>
+            <p class="tool-sub">Pad or crop photos to 1:1 · 4:5 · 9:16 · 16:9</p>
+          </div>
+          <span class="pill new">New</span>
+        </div>
+        <p class="tool-desc">Pad a photo to any aspect ratio on a white, custom or transparent background — or fill the frame and crop. Resize to 1080/2000 px and download JPG, PNG or WebP.</p>
+        <div class="tags">
+          <span class="tag">Instagram</span><span class="tag">Shorts · TikTok</span><span class="tag">Etsy · Amazon</span><span class="tag">Image resize</span>
+        </div>
+        <a class="btn primary" href="tools/aspect-padder/index.html">Open Aspect Ratio Padder →</a>
+        <p class="tool-note">Runs right here — your photo never leaves the browser.</p>
+      </article>
+    </div>
+
+    <div class="family-card">
+      <svg class="f-ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><rect x="14" y="12" width="36" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="3"/><rect x="21" y="19" width="22" height="26" rx="4" fill="#10b981"/><path d="M27 31l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="f-body">
+        <h3>ClipCheck — Chrome extension <span class="pill live">Live</span></h3>
+        <p>Shorts safe-zone overlay, hook checker and image checker for YouTube Shorts, Instagram Reels and TikTok — by QuickTools Studio, free on the Chrome Web Store.</p>
+      </div>
+      <a class="btn ghost" href="https://chromewebstore.google.com/detail/agnjhdpnldjjbakmeckbgjknalaaledo" target="_blank" rel="noopener">View on Chrome Web Store →</a>
     </div>
   </section>
 
@@ -288,14 +340,6 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
       <p>Planned tools — built one at a time. Nothing here is live yet.</p>
     </div>
     <div class="next-grid">
-      <article class="next-card">
-        <div class="next-top">
-          <h3>Image Aspect Ratio Padder</h3>
-          <span class="pill planned">Planned</span>
-        </div>
-        <p>Pad a product photo to 1:1, 4:5 or 16:9 on a white or transparent background — for Etsy, Amazon and Instagram listings.</p>
-        <div class="tags"><span class="tag">Images</span><span class="tag">Etsy · Amazon</span></div>
-      </article>
       <article class="next-card">
         <div class="next-top">
           <h3>CSV / TSV Quick Cleaner</h3>
@@ -347,6 +391,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         <p>Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free.</p>
       </details>
       <details>
+        <summary>Can I pad photos for Instagram, Shorts, Etsy or Amazon?</summary>
+        <p>Yes. The <a href="tools/aspect-padder/index.html">Image Aspect Ratio Padder</a> makes 1:1 (1080 × 1080), 4:5 (1080 × 1350), 9:16 (1080 × 1920) and 16:9 (1280 × 720) versions from your own photo, with white padding for marketplaces or transparent PNG for overlays. Everything runs in your browser.</p>
+      </details>
+      <details>
         <summary>Do you upload my files?</summary>
         <p>No. Everything runs in your browser using plain JavaScript. Files and pasted text never leave your device.</p>
       </details>
@@ -373,7 +421,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
       <a href="privacy.html">Privacy</a>
       <a href="sitemap.xml">Sitemap</a>
     </div>
-    <div>QuickTools is an independent project, not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube or any other platform. Last updated: December 21, 2026.</div>
+    <div>QuickTools is an independent project, not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube or any other platform. Last updated: December 24, 2026.</div>
   </footer>
 </div>
 <script>
