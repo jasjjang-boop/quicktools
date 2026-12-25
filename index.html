@@ -135,6 +135,17 @@ button{font:inherit;color:inherit}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:10px 0 0;color:var(--muted);font-size:14px}
 
+/* support */
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.support-card{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:16px;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .05s}
+.support-card:hover{border-color:var(--accent)}
+.support-card:active{transform:scale(.985)}
+.support-card .s-ico{font-size:22px;line-height:1;flex:none;width:40px;height:40px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center}
+.support-card .s-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.support-card strong{font-size:15px;letter-spacing:-.01em}
+.support-card span.s-sub{color:var(--muted);font-size:13px;line-height:1.45}
+.support-card .s-go{margin-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
+
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-direction:column;gap:8px;text-align:center}
 .foot-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .foot-links a{color:var(--muted);font-weight:600}
@@ -213,7 +224,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
       {
         "@type": "Question",
         "name": "Are these tools really free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Hosting is covered by optional tips on Ko-fi and by our other projects such as the ClipCheck Chrome extension; the tools themselves stay free." }
       },
       {
         "@type": "Question",
@@ -378,7 +389,41 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         <p>Each tool is a single static page. No trackers, no external fonts and no heavy framework — pages load in a blink.</p>
       </div>
     </div>
-    <p class="fine">QuickTools may cover hosting costs with unobtrusive ads or optional support links in the future. The tools themselves stay free — see the <a href="privacy.html">Privacy page</a>.</p>
+    <p class="fine">QuickTools is free and has no ads. Hosting is covered by optional tips and our other projects — see <a href="#support">Support QuickTools</a>. The tools themselves always stay free — see the <a href="privacy.html">Privacy page</a>.</p>
+  </section>
+
+  <section class="section" id="support">
+    <div class="section-head">
+      <h2>Support QuickTools</h2>
+      <p>No ads, no tracking. If a tool saved you time, a tip or one of our projects keeps it free.</p>
+    </div>
+    <div class="support-grid">
+      <a class="support-card" href="https://ko-fi.com/jaehwanart" target="_blank" rel="noopener">
+        <span class="s-ico" aria-hidden="true">☕</span>
+        <span class="s-body">
+          <strong>Buy me a coffee on Ko-fi</strong>
+          <span class="s-sub">One-time tip from $1. No account, no subscription — just a thank-you.</span>
+          <span class="s-go">Leave a tip →</span>
+        </span>
+      </a>
+      <a class="support-card" href="https://chromewebstore.google.com/detail/agnjhdpnldjjbakmeckbgjknalaaledo" target="_blank" rel="noopener">
+        <span class="s-ico" aria-hidden="true">🧩</span>
+        <span class="s-body">
+          <strong>ClipCheck for Chrome</strong>
+          <span class="s-sub">Shorts safe-zone overlay, hook checker and image checker — free on the Chrome Web Store.</span>
+          <span class="s-go">Add to Chrome →</span>
+        </span>
+      </a>
+      <a class="support-card" href="https://jasspark4.gumroad.com" target="_blank" rel="noopener">
+        <span class="s-ico" aria-hidden="true">🎨</span>
+        <span class="s-body">
+          <strong>Digital art prints on Gumroad</strong>
+          <span class="s-sub">A3 300 dpi printable art packs from our studio shop — instant download.</span>
+          <span class="s-go">Browse the shop →</span>
+        </span>
+      </a>
+    </div>
+    <p class="fine">Also from QuickTools Studio: <a href="https://thekoreashelf.substack.com" target="_blank" rel="noopener">The Korea Shelf</a>, a weekly English newsletter on Korean retail signals for global sellers.</p>
   </section>
 
   <section class="section" id="faq">
@@ -388,7 +433,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div class="faq">
       <details open>
         <summary>Are these tools really free?</summary>
-        <p>Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Future hosting costs may be covered by unobtrusive ads or optional support links; the tools themselves stay free.</p>
+        <p>Yes. Every tool on QuickTools is free to use without an account, with no watermarks or trial limits. Hosting is covered by optional tips on Ko-fi and by our other projects such as the ClipCheck Chrome extension; the tools themselves stay free.</p>
       </details>
       <details>
         <summary>Can I pad photos for Instagram, Shorts, Etsy or Amazon?</summary>
@@ -419,9 +464,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy</a>
+      <a href="#support">Support</a>
+      <a href="https://ko-fi.com/jaehwanart" target="_blank" rel="noopener">Ko-fi</a>
       <a href="sitemap.xml">Sitemap</a>
     </div>
-    <div>QuickTools is an independent project, not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube or any other platform. Last updated: December 24, 2026.</div>
+    <div>QuickTools is an independent project, not affiliated with, endorsed by or sponsored by Amazon, Etsy, Shopify, YouTube or any other platform. Last updated: December 25, 2026.</div>
   </footer>
 </div>
 <script>
